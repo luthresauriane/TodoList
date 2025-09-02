@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Local Storage</title>
+</head>
+<body>
+  <input type="text" id="nomInput" placeholder="Ton nom">
+  <button id="btnSave">Enregistrer</button>
+  <button id="btnShow">Afficher</button>
+
+  <script>
+    // Quand le document est prêt
+    document.addEventListener("DOMContentLoaded", function() {
+      const input = document.getElementById("nomInput");
+      const btnSave = document.getElementById("btnSave");
+      const btnShow = document.getElementById("btnShow");
+
+      btnSave.addEventListener("click", function() {
+        const nom = input.value.trim();
+        if (nom !== "") {
+          localStorage.setItem("nom", nom);
+          alert("Nom enregistré !");
+        } else {
+          alert("Champ vide !");
+        }
+      });
+
+      btnShow.addEventListener("click", function() {
+        const nom = localStorage.getItem("nom");
+        if (nom) {
+          alert("Nom sauvegardé : " + nom);
+        } else {
+          alert("Aucun nom trouvé !");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
